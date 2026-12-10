@@ -1,7 +1,5 @@
 import os
-import time
 from collections.abc import Iterator
-from collections.abc import Callable
 
 import allure
 import pytest
@@ -17,33 +15,6 @@ from pages.login_page import LoginPage
 
 
 load_dotenv()
-
-
-# ==========================================
-# PYTEST OPTIONS
-# ==========================================
-
-
-def pytest_addoption(parser: pytest.Parser) -> None:
-    parser.addoption(
-        "--demo",
-        action="store_true",
-        default=False,
-        help="Замедлить UI-тесты для демонстрации",
-    )
-
-
-@pytest.fixture
-def demo_pause(
-    request: pytest.FixtureRequest,
-) -> Callable[[float], None]:
-    demo_mode = request.config.getoption("--demo")
-
-    def pause(seconds: float = 2.0) -> None:
-        if demo_mode:
-            time.sleep(seconds)
-
-    return pause
 
 
 # ==========================================
@@ -117,7 +88,6 @@ def driver() -> Iterator[WebDriver]:
 @pytest.fixture
 def authorized_driver(
     driver: WebDriver,
-    demo_pause: Callable[[float], None],
 ) -> WebDriver:
     email = os.getenv("YOUGILE_UI_LOGIN")
     password = os.getenv("YOUGILE_UI_PASSWORD")
@@ -132,7 +102,6 @@ def authorized_driver(
 
     with allure.step("Открыть страницу авторизации"):
         login_page.open()
-        demo_pause()
 
     with allure.step("Авторизоваться в YouGile"):
         login_page.login(email, password)
@@ -145,7 +114,5 @@ def authorized_driver(
             )
         )
     )
-
-    demo_pause(3)
 
     return driver

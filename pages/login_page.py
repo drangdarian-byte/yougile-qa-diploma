@@ -39,7 +39,6 @@ class LoginPage:
         password_field.clear()
         password_field.send_keys(password)
 
-
         login_button = self.wait.until(
             EC.element_to_be_clickable(
                 (

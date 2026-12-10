@@ -31,7 +31,6 @@ def test_get_nonexistent_task(
         assert body["error"] == "Not Found"
 
 
-
 @pytest.mark.api
 @allure.feature("Авторизация")
 @allure.story("Доступ без API-токена")

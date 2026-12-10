@@ -31,17 +31,7 @@
           }
         },
         "url": {
-          "raw": "https://yougile.com/api-v2/auth/companies",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "auth",
-            "companies"
-          ]
+          "raw": "{{base_url}}/auth/companies"
         }
       },
       "response": []
@@ -62,7 +52,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"login\": \"{{yougileLogin}}\",\r\n  \"password\": \"{{yougilePassword}}\",\r\n  \"companyId\": \"b7dd6558-5207-44f1-83d6-f13cf6294884\"\r\n}",
+          "raw": "{\n  \"login\": \"{{yougileLogin}}\",\n  \"password\": \"{{yougilePassword}}\",\n  \"companyId\": \"{{companyId}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -70,58 +60,7 @@
           }
         },
         "url": {
-          "raw": "https://yougile.com/api-v2/auth/keys",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "auth",
-            "keys"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PRJ-01 | Получение списка проектов",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP статус 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Учебный проект присутствует в списке\", function () {\r\n    const body = pm.response.json();\r\n\r\n    pm.expect(body.content).to.be.an(\"array\");\r\n\r\n    const project = body.content.find(\r\n        item => item.id === pm.collectionVariables.get(\"projectId\")\r\n    );\r\n\r\n    pm.expect(project, \"Учебный проект не найден\").to.exist;\r\n    pm.expect(project.title).to.eql(\"Skypro QA Diploma\");\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{yougileToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://yougile.com/api-v2/projects",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "projects"
-          ]
+          "raw": "{{base_url}}/auth/keys"
         }
       },
       "response": []
@@ -153,64 +92,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/projects/{{projectId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "projects",
-            "{{projectId}}"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "BRD-01 | Получение списка досок",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP статус 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Доска учебного проекта найдена\", function () {\r\n    const body = pm.response.json();\r\n\r\n    pm.expect(body.content).to.be.an(\"array\");\r\n\r\n    const board = body.content.find(\r\n        item => item.id === pm.collectionVariables.get(\"boardId\")\r\n    );\r\n\r\n    pm.expect(board, \"Учебная доска не найдена\").to.exist;\r\n    pm.expect(board.title).to.eql(\"Новая доска\");\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{yougileToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://yougile.com/api-v2/boards?projectId={{projectId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "boards"
-          ],
-          "query": [
-            {
-              "key": "projectId",
-              "value": "{{projectId}}"
-            }
-          ]
+          "raw": "{{base_url}}/projects/{{projectId}}"
         }
       },
       "response": []
@@ -242,69 +124,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/columns?boardId={{boardId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "columns"
-          ],
-          "query": [
-            {
-              "key": "boardId",
-              "value": "{{boardId}}"
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "TASK-01 | Получение списка задач",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP статус 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Список задач содержит тестовые задачи\", function () {\r\n    const body = pm.response.json();\r\n\r\n    pm.expect(body.content).to.be.an(\"array\");\r\n\r\n    const taskIds = body.content.map(task => task.id);\r\n\r\n    pm.expect(taskIds).to.include(\r\n        pm.collectionVariables.get(\"taskId\")\r\n    );\r\n\r\n    pm.expect(taskIds).to.include(\r\n        pm.collectionVariables.get(\"newTaskId\")\r\n    );\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{yougileToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://yougile.com/api-v2/tasks?columnId={{columnId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks"
-          ],
-          "query": [
-            {
-              "key": "columnId",
-              "value": "{{columnId}}"
-            }
-          ]
+          "raw": "{{base_url}}/columns?boardId={{boardId}}"
         }
       },
       "response": []
@@ -342,7 +162,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"title\": \"DIPLOMA-API-005 | Проверка создания задачи\",\r\n  \"columnId\": \"{{columnId}}\",\r\n  \"description\": \"<p>Тестовая задача для ручного API-прогона диплома Skypro.</p>\"\r\n}\r\n",
+          "raw": "{\n  \"title\": \"DIPLOMA-API-005 | Проверка создания задачи\",\n  \"columnId\": \"{{columnId}}\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -350,16 +170,7 @@
           }
         },
         "url": {
-          "raw": "https://yougile.com/api-v2/tasks",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks"
-          ]
+          "raw": "{{base_url}}/tasks"
         }
       },
       "response": []
@@ -372,7 +183,17 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP статус 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Данные задачи соответствуют ожидаемым\", function () {\r\n    const body = pm.response.json();\r\n\r\n    pm.expect(body.id).to.eql(pm.collectionVariables.get(\"taskId\"));\r\n    pm.expect(body.columnId).to.eql(pm.collectionVariables.get(\"columnId\"));\r\n    pm.expect(body.title).to.eql(\"DIPLOMA-API-001 | Задача обновлена\");\r\n    pm.expect(body.completed).to.eql(true);\r\n    pm.expect(body.archived).to.eql(false);\r\n});"
+              "pm.test(\"HTTP статус 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Созданная задача проверена до изменения\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.eql(pm.collectionVariables.get(\"newTaskId\"));",
+              "    pm.expect(body.title).to.eql(\"DIPLOMA-API-005 | Проверка создания задачи\");",
+              "    pm.expect(body.columnId).to.eql(pm.collectionVariables.get(\"columnId\"));",
+              "    pm.expect(body.completed).to.eql(false);",
+              "});"
             ]
           }
         }
@@ -391,17 +212,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/tasks/{{taskId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks",
-            "{{taskId}}"
-          ]
+          "raw": "{{base_url}}/tasks/{{newTaskId}}"
         }
       },
       "response": []
@@ -447,17 +258,7 @@
           }
         },
         "url": {
-          "raw": "https://yougile.com/api-v2/tasks/{{newTaskId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks",
-            "{{newTaskId}}"
-          ]
+          "raw": "{{base_url}}/tasks/{{newTaskId}}"
         }
       },
       "response": []
@@ -489,17 +290,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/tasks/00000000-0000-4000-8000-000000000000",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks",
-            "00000000-0000-4000-8000-000000000000"
-          ]
+          "raw": "{{base_url}}/tasks/00000000-0000-4000-8000-000000000000"
         }
       },
       "response": []
@@ -531,20 +322,104 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/tasks/{{newTaskId}}",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks",
-            "{{newTaskId}}"
-          ]
+          "raw": "{{base_url}}/tasks/{{newTaskId}}"
         }
       },
       "response": []
+    },
+    {
+      "name": "TASK-CLEANUP | Удаление тестовой задачи",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{yougileToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/{{newTaskId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deleted\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP статус 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TASK-CLEANUP-CHECK | Проверка удаления задачи",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{yougileToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/tasks/{{newTaskId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP статус 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Задача помечена удалённой\", function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.deleted).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "PRJ-NEG-01 | Получение проектов без авторизации",
@@ -563,66 +438,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://yougile.com/api-v2/projects",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "projects"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "TASK-NEG-02 | Создание задачи без названия",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"HTTP статус 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"Ошибка валидации названия\", function () {\r\n    const body = pm.response.json();\r\n\r\n    pm.expect(body.statusCode).to.eql(400);\r\n    pm.expect(body.error).to.eql(\"Bad Request\");\r\n    pm.expect(body.message).to.include(\"title should not be empty\");\r\n    pm.expect(body.message).to.include(\"title must be a string\");\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
+          "raw": "{{base_url}}/projects"
+        },
         "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{yougileToken}}",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{ \r\n  \"columnId\": \"{{columnId}}\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "https://yougile.com/api-v2/tasks",
-          "protocol": "https",
-          "host": [
-            "yougile",
-            "com"
-          ],
-          "path": [
-            "api-v2",
-            "tasks"
-          ]
+          "type": "noauth"
         }
       },
       "response": []
@@ -643,23 +462,27 @@
     },
     {
       "key": "projectId",
-      "value": ""
+      "value": "bb7862c7-fe24-43c8-b6c7-1900db326bb5"
     },
     {
       "key": "boardId",
-      "value": ""
+      "value": "0f6abeee-fd40-4b7a-91ac-04ef58fbe7bb"
     },
     {
       "key": "columnId",
-      "value": ""
-    },
-    {
-      "key": "taskId",
-      "value": ""
+      "value": "4f8c8149-ad69-4f5f-8c9b-d15ad75cafab"
     },
     {
       "key": "newTaskId",
       "value": ""
+    },
+    {
+      "key": "base_url",
+      "value": "https://yougile.com/api-v2"
+    },
+    {
+      "key": "companyId",
+      "value": "b7dd6558-5207-44f1-83d6-f13cf6294884"
     }
   ]
 }

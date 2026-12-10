@@ -2,8 +2,9 @@
 .env
 __pycache__/
 .pytest_cache/
-allure-results/
-allure-report/
 *.pyc
 .idea/
 .vscode/
+allure-results*/
+allure-report*/
+task_open_debug.png

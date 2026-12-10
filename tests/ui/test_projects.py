@@ -1,4 +1,3 @@
-from collections.abc import Callable
 
 import allure
 import pytest
@@ -17,7 +16,6 @@ from pages.projects_page import ProjectsPage
 def test_open_existing_project(
     authorized_driver: WebDriver,
     project_id: str,
-    demo_pause: Callable[[float], None],
 ) -> None:
     projects_page = ProjectsPage(authorized_driver)
 
@@ -25,11 +23,9 @@ def test_open_existing_project(
         project = projects_page.get_project(project_id)
 
         assert "Skypro QA Diploma" in project.text
-        demo_pause(2)
 
     with allure.step("Открыть учебный проект"):
         projects_page.open_project(project_id)
-        demo_pause(2)
 
     with allure.step("Проверить заголовок проекта"):
         header = WebDriverWait(authorized_driver, 20).until(
@@ -44,5 +40,3 @@ def test_open_existing_project(
         assert header.text.strip() == (
             'Проект “Skypro QA Diploma”'
         ), "Открылся другой проект"
-
-        demo_pause(5)

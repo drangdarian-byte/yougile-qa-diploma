@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import Callable
 
 import allure
 import pytest
@@ -22,7 +21,6 @@ def test_create_task_via_ui(
     column_id: str,
     api_session: requests.Session,
     api_url: str,
-    demo_pause: Callable[[float], None],
 ) -> None:
     task_title = f"DIPLOMA-UI-AUTO-{uuid.uuid4().hex}"
     tasks_page = TasksPage(authorized_driver)
@@ -34,11 +32,9 @@ def test_create_task_via_ui(
     try:
         with allure.step("Открыть учебный проект"):
             projects_page.open_project(project_id)
-            demo_pause(2)
 
         with allure.step("Открыть доску проекта"):
             boards_page.open_board(board_id)
-            demo_pause(2)
 
         with allure.step("Создать новую задачу"):
             creation_attempted = True
@@ -46,15 +42,12 @@ def test_create_task_via_ui(
                 column_id=column_id,
                 task_title=task_title,
             )
-            demo_pause(3)
 
         with allure.step("Проверить появление задачи в колонке"):
             assert tasks_page.is_task_visible(
                 column_id=column_id,
                 task_title=task_title,
             ), f"Задача '{task_title}' не появилась в колонке"
-
-            demo_pause(5)
 
     finally:
         if creation_attempted:

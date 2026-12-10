@@ -149,11 +149,7 @@ class TasksPage:
         task_input.send_keys(task_title)
         task_input.send_keys(Keys.ENTER)
 
-    
     def is_task_visible(self, column_id: str, task_title: str) -> bool:
-        from selenium.common.exceptions import TimeoutException
-        from selenium.webdriver.common.by import By
-        from selenium.webdriver.support.ui import WebDriverWait
 
         locator = (
             By.CSS_SELECTOR,
@@ -161,8 +157,8 @@ class TasksPage:
             '[data-testid="board-task-title"]',
         )
 
-        def task_found(driver):
-            return driver.execute_script(
+        def task_found(driver: WebDriver) -> bool:
+            return bool(driver.execute_script(
                 """
                 const elements = document.querySelectorAll(arguments[0]);
                 const expected = arguments[1];
@@ -173,7 +169,7 @@ class TasksPage:
                 """,
                 locator[1],
                 task_title,
-            )
+            ))
 
         try:
             return bool(
@@ -182,4 +178,3 @@ class TasksPage:
             )
         except TimeoutException:
             return False
-
