@@ -1,10 +1,6 @@
-
 import allure
 import pytest
-from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.projects_page import ProjectsPage
 
@@ -20,23 +16,18 @@ def test_open_existing_project(
     projects_page = ProjectsPage(authorized_driver)
 
     with allure.step("Найти учебный проект"):
-        project = projects_page.get_project(project_id)
+        project_title = projects_page.get_project_title(project_id)
 
-        assert "Skypro QA Diploma" in project.text
+        assert "Skypro QA Diploma" in project_title
 
     with allure.step("Открыть учебный проект"):
         projects_page.open_project(project_id)
 
     with allure.step("Проверить заголовок проекта"):
-        header = WebDriverWait(authorized_driver, 20).until(
-            EC.visibility_of_element_located(
-                (
-                    By.CSS_SELECTOR,
-                    '[data-testid="project-name-upper-panel"]',
-                )
-            )
+        opened_project_title = (
+            projects_page.get_opened_project_title()
         )
 
-        assert header.text.strip() == (
+        assert opened_project_title == (
             'Проект “Skypro QA Diploma”'
         ), "Открылся другой проект"
