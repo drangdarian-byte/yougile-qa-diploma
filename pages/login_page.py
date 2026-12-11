@@ -1,12 +1,16 @@
-
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
 class LoginPage:
     URL = "https://ru.yougile.com/team/settings-account"
+    PROFILE_LOCATOR = (
+        By.CSS_SELECTOR,
+        '[data-testid="profile-menu-item"]',
+    )
 
     def __init__(self, driver: WebDriver) -> None:
         self.driver = driver
@@ -49,3 +53,14 @@ class LoginPage:
         )
 
         login_button.click()
+
+    def _get_profile(self) -> WebElement:
+        return self.wait.until(
+            EC.visibility_of_element_located(self.PROFILE_LOCATOR)
+        )
+
+    def wait_for_profile(self) -> None:
+        self._get_profile()
+
+    def get_profile_text(self) -> str:
+        return self._get_profile().text.strip()
