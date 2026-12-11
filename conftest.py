@@ -6,10 +6,7 @@ import pytest
 import requests
 from dotenv import load_dotenv
 from selenium import webdriver
-from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.login_page import LoginPage
 
@@ -106,13 +103,6 @@ def authorized_driver(
     with allure.step("Авторизоваться в YouGile"):
         login_page.login(email, password)
 
-    WebDriverWait(driver, 30).until(
-        EC.visibility_of_element_located(
-            (
-                By.CSS_SELECTOR,
-                '[data-testid="profile-menu-item"]',
-            )
-        )
-    )
+    login_page.wait_for_profile()
 
     return driver
